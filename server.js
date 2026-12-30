@@ -276,7 +276,7 @@ function renderPlayersList(forHost){
         const pt=pts!==null?(pts>0?' <b style="color:#2ed573">+'+pts+'</b>':' <b style="color:#ff4757">0</b>'):"";
         return '<span class="ans-tag">'+LABELS[f].split(" ")[1]+': <b>'+val+'</b>'+pt+'</span>';
       }).join(" "):"";
-      return '<div class="row '+(i===0&&p.totalScore>0?"toprow":"")+'"><div><b>'+(i===0&&p.totalScore>0?"👑 ":"")+(i+1)+'. '+esc(p.name)+'</b> '+(p.finished?"✅":"")+w+'<br>'+ans+'<br><span class="badge">المجموع: '+p.totalScore+'</span></div><div style="text-align:left"><span style="color:#f5c542;font-weight:700">'+p.filled+'/5</span><br><button class="danger mini" onclick="remP(\\''+p.id+'\\')">طرد</button></div></div>';
+      return '<div class="row '+(i===0&&p.totalScore>0?"toprow":"")+'"><div><b>'+(i===0&&p.totalScore>0?"👑 ":"")+(i+1)+'. '+esc(p.name)+'</b> '+(p.finished?"✅":"")+w+'<br>'+ans+'<br><span class="badge">المجموع: '+p.totalScore+'</span></div><div style="text-align:left"><span style="color:#f5c542;font-weight:700">'+p.filled+'/5</span><br><button class="danger mini" data-id="'+p.id+'" onclick="remP(this.dataset.id)">طرد</button></div></div>';
     }).join("")||"<p style='text-align:center;color:#8e9bc2'>بانتظار دخول اللاعبين ☁️</p>";
   }
   const myId=localStorage.getItem("lh_id");
@@ -308,5 +308,4 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "GET" && url.pathname === "/") return send(res, 200, page(false), "text/html; charset=utf-8");
     if (req.method === "GET" && url.pathname === "/host") return send(res, 200, page(true), "text/html; charset=utf-8");
     if (req.method === "GET" && url.pathname === "/api/state") {
-      const p = playerByToken(url.searchParams.get("token"));
-     
+      const p = playerByToken(url.searchParams.
